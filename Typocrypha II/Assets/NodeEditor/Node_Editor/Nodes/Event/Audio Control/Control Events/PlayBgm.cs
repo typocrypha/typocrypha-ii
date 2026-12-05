@@ -15,7 +15,11 @@ namespace Gameflow
         public override string Title { get { return "Play BGM"; } }
         public override Vector2 MinSize { get { return new Vector2(250, 60); } }
 
-        public AudioClip bgm;
+        #region FMOD
+        public string TrackName;
+        public float attack;
+        #endregion
+
         public AnimationCurve fadeCurve = AnimationCurve.Linear(0,0,1,1);
 
         #region Tooltip Strings
@@ -25,6 +29,7 @@ namespace Gameflow
 
         private const float CURVE_HEIGHT = 75f;
 #if UNITY_EDITOR
+
         public override void NodeGUI()
         {
             GUILayout.BeginVertical(new GUIStyle());
@@ -32,7 +37,8 @@ namespace Gameflow
             #region BGM
             GUILayout.BeginVertical("Box");
             EditorGUIUtility.labelWidth = 65f;
-            bgm = EditorGUILayout.ObjectField(new GUIContent("BGM", tooltipBgm), bgm, typeof(AudioClip), false) as AudioClip;
+            TrackName = EditorGUILayout.DelayedTextField(TrackName);
+            attack = EditorGUILayout.DelayedFloatField(attack);
             GUILayout.EndVertical();
             #endregion
 
