@@ -72,6 +72,9 @@ public class BadgeWord : ScriptableObject
 
     [SerializeField] private BadgeWord[] upgrades;
 
+    [SerializeField] private Sprite icon;
+    public Sprite Icon => icon;
+
     private int UpgradeLevel
     {
         get => PlayerDataManager.Equipment.GetUpgradeLevel(this);
