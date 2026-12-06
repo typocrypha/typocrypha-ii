@@ -37,6 +37,7 @@ public class EquipmentMenu : MonoBehaviour, IPausable
         foreach(var slot in slots)
         {
             SetSlotText(slot);
+            typoDiagram.SetSlotIcon(slot.Slot);
         }
         Typocrypha.Keyboard.instance.DisableInactiveSfx = true;
         PauseManager.instance.PauseAll(true, PauseSources.Equipment, true, PH);
@@ -74,6 +75,7 @@ public class EquipmentMenu : MonoBehaviour, IPausable
         {
             inMenuSlot.Button.InitializeSelection();
             SetSlotText(inMenuSlot);
+            typoDiagram.SetSlotIcon(inMenuSlot.Slot);
         }
         inMenuSlot = null;
         typoDiagram.Deselect();

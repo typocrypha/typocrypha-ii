@@ -33,6 +33,27 @@ public class EquipmentMenuTypoDiagram : MonoBehaviour
         public RectTransform RT;
     }
 
+    public void SetSlotIcon(BadgeWord.EquipmentSlot slotType)
+    {
+
+        var selectedBadge = badges.Find(badge => badge.SlotType == slotType);
+        if (selectedBadge == null)
+        {
+            Debug.Log($"Couldn't find slot for type {slotType}");
+            return;
+        }
+        if (PlayerDataManager.Equipment.EquippedBadgeWords.ContainsKey(slotType)) 
+        {
+            selectedBadge.Image.gameObject.SetActive(true);
+            var equippedBadge = PlayerDataManager.Equipment.EquippedBadgeWords[slotType];
+            selectedBadge.Image.sprite = equippedBadge.Icon;
+        }
+        else
+        {
+            selectedBadge.Image.gameObject.SetActive(false);
+        }
+    }
+
     public void Deselect()
     {
         selectionParent.SetActive(false);
@@ -81,7 +102,7 @@ public class EquipmentMenuTypoDiagram : MonoBehaviour
         });
 
         // Animate the middle and final targets to the middle
-        Vector2 endPoint = new Vector2(circleRT.anchoredPosition.x - (circleRT.sizeDelta.x / 2), circleRT.anchoredPosition.y);
+        Vector2 endPoint = new Vector2(circleRT.anchoredPosition.x - (circleRT.sizeDelta.x / 4), circleRT.anchoredPosition.y);
         Vector2 midPoint = new Vector2(endPoint.x / 3, endPoint.y / 2);
         seq.Append(lineMid.DOAnchorPos(midPoint, 0.2f).SetEase(Ease.Linear));
         seq.Join(lineEnd.DOAnchorPos(midPoint, 0.2f).SetEase(Ease.Linear));

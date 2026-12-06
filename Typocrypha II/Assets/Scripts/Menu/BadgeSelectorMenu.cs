@@ -5,6 +5,7 @@ using System.Diagnostics;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class BadgeSelectorMenu : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class BadgeSelectorMenu : MonoBehaviour
     [SerializeField] private UnityEvent onClose;
     [SerializeField] private RectTransform purchaseContainerRT;
     [SerializeField] private float purchaseContainerOffsetY = -470f;
+    [SerializeField] private Image badgeIcon;
 
     private readonly List<BadgeWord> unlockedBadges = new List<BadgeWord>();
     private int selectedBadgeIndex;
@@ -168,6 +170,8 @@ public class BadgeSelectorMenu : MonoBehaviour
 
     private void UpdateDescription()
     {
+        badgeIcon.gameObject.SetActive(selectedBadgeIndex >= 0 && unlockedBadges[selectedBadgeIndex].Icon != null);
+        if (selectedBadgeIndex >= 0) badgeIcon.sprite = unlockedBadges[selectedBadgeIndex].Icon;
         descriptionText.text = selectedBadgeIndex < 0 ? string.Empty : unlockedBadges[selectedBadgeIndex].Description;
         badgeNameText.text = selectedBadgeIndex < 0 ? string.Empty : unlockedBadges[selectedBadgeIndex].DisplayName;
     }
