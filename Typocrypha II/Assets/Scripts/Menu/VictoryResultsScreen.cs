@@ -117,7 +117,7 @@ public class VictoryResultsScreen : MonoBehaviour
 
     IEnumerator DisplayResultsCR(TallyEntry[] tallies, int total, int balance, string clarkeText)
     {
-        AudioManager.instance.StopBGM(AnimationCurve.Linear(0f, 1f, fadeInDelay, 0f));
+        AudioManager.instance.StopBGM(fadeInDelay);
         yield return GetComponent<CanvasGroup>().DOFade(1, fadeInDuration).From(0).SetDelay(fadeInDelay).WaitForCompletion();
         AudioManager.instance.PlayBGM(victoryBGM);
         yield return DisplayClarke();

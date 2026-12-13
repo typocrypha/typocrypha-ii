@@ -126,16 +126,16 @@ public abstract class GraphParser : MonoBehaviour
             }
             else if (node is StopBgm stopBgmNode)
             {
-                AudioManager.instance.StopBGMEvent(stopBgmNode.release);
+                AudioManager.instance.StopBGM(stopBgmNode.release);
             }
             else if (node is PauseBgm pauseBgmNode)
             {
-                AudioManager.instance.PauseBGMEvent(pauseBgmNode.pause);
+                AudioManager.instance.PauseBGM(pauseBgmNode.pause);
             }
             else if (node is CrossfadeBgm crossfadeNode)
             {
                 //AudioManager.instance.CrossfadeBGM(crossfadeNode.bgm, crossfadeNode.fadeCurveIn, crossfadeNode.fadeCurveOut);
-                AudioManager.instance.CrossfadeBGMEvent(crossfadeNode.BGMEvent, crossfadeNode.attack, crossfadeNode.release);
+                AudioManager.instance.CrossfadeBGM(crossfadeNode.BGMEvent, crossfadeNode.attack, crossfadeNode.release);
             }
             else if (node is PlaySfx playSfxNode)
             {

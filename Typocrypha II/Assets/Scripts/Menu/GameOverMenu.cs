@@ -44,7 +44,7 @@ public class GameOverMenu : MonoBehaviour
         gameoverSequence = DOTween.Sequence()
             .SetAutoKill(false)
             .SetRecyclable(true)
-            .AppendCallback(() => AudioManager.instance.StopBGMEvent(slowdownDuration))
+            .AppendCallback(() => AudioManager.instance.StopBGM(slowdownDuration))
             .Append(slowTween)
             .Join(blurController.GetTween())
             .Join(backgroundTween)

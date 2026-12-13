@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class BEFunctionSetBgm : BattleEventFunction
 {
-    public AudioClip bgm;
+    public string bgm;
     public override void Run()
     {
         AudioManager.instance.PlayBGM(bgm);

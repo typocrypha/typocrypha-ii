@@ -12,7 +12,7 @@ public class TitleMenu : MonoBehaviour
     [SerializeField] private SettingsMenu settings;
     [SerializeField] private ConfirmationWindow confirmationWindow;
 
-    private static readonly AnimationCurve fadeOutCurve = AnimationCurve.EaseInOut(0, 1, 2, 0);
+    private const float FADE_DURATION = 2f;
 
     private void Start()
     {
@@ -44,7 +44,7 @@ public class TitleMenu : MonoBehaviour
     {
         EventSystem.current.enabled = false;
         SaveManager.instance.LoadCampaign();
-        AudioManager.instance.StopBGM(fadeOutCurve);
+        AudioManager.instance.StopBGM(FADE_DURATION);
         ActivatePauseMenu();
         TransitionManager.instance.Continue();
     }
@@ -58,7 +58,7 @@ public class TitleMenu : MonoBehaviour
     {
         EventSystem.current.enabled = false;
         SaveManager.instance.NewGame();
-        AudioManager.instance.StopBGM(fadeOutCurve);
+        AudioManager.instance.StopBGM(FADE_DURATION);
         ActivatePauseMenu();
         TransitionManager.instance.TransitionToScene(0, false);
     }
