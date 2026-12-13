@@ -247,11 +247,11 @@ public class SpellManager : MonoBehaviour
                         // Play Effects
                         if(root.leftMod != null)
                         {
-                            castResults.AnimationData.Insert(0, root.leftMod.fx);
+                            castResults.ImpactFx.Insert(0, root.leftMod.impactFx);
                         }
                         if(root.rightMod != null)
                         {
-                            castResults.AnimationData.Add(root.rightMod.fx);
+                            castResults.ImpactFx.Add(root.rightMod.impactFx);
                         }
                         ++numEffects;
                         SpellFxManager.instance.Play(castResults, root, targetSpace, casterSpace, OnEffectComplete);

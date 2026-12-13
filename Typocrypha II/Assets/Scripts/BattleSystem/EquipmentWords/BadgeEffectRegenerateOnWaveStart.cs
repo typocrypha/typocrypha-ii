@@ -17,7 +17,7 @@ public class BadgeEffectRegenerateOnWaveStart : BadgeEffectOnWaveStart
             return null;
         player.Heal(healAmount);
         var results = new CastResults(player, player, -healAmount);
-        results.AnimationData.Add(animation);
+        //results.ImpactFx.Add(animation);
         var space = Battlefield.instance.GetSpaceScreenSpace(player.FieldPos);
         return SpellFxManager.instance.Play(results, null, space, space);
     }

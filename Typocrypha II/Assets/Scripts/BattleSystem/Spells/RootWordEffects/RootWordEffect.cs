@@ -5,6 +5,7 @@ using UnityEngine;
 public abstract class RootWordEffect : ScriptableObject
 {
     public SpellFxData fx;
+    public SpellFxDefinition impactFx;
     public WordFxDefinition wordFx;
     public SpellTag.TagSet tags = new SpellTag.TagSet();
     public TargetData pattern = new TargetData();
@@ -19,8 +20,7 @@ public abstract class RootWordEffect : ScriptableObject
     {
         var results = new CastResults(caster, target, startingDamage);
         results.DisplayDamage = startingDamage != 0;
-        results.AnimationData.Add(fx);
-        results.WordFx = wordFx;
+        results.ImpactFx.Add(impactFx);
         results.Mod = mod.specialModifier;
         return results;
     }

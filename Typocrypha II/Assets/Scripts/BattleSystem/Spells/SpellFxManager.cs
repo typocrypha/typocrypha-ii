@@ -122,7 +122,7 @@ public class SpellFxManager : MonoBehaviour
     /// <summary> A coroutine to play multiple spell effects in a row to facilitate Modifier Fx with crList </summary>
     private IEnumerator PlayCR(CastResults data, SpellWord word, Animator targetAnim, Vector2 targetPos, Vector2 casterPos, System.Action onComplete)
     {
-        bool playSpellAnimation = true;
+        bool playImpactFx = true;
         var pos = targetPos;
 
         #region Miss
@@ -163,15 +163,17 @@ public class SpellFxManager : MonoBehaviour
         else if (data.Effectiveness == Reaction.Block)
         {
             yield return StartCoroutine(blockFx.Play(targetPos));
-            playSpellAnimation = false;
+            playImpactFx = false;
         }
 
         #endregion 
 
-        if (playSpellAnimation)
+        if (playImpactFx)
         {
-            foreach (var fx in data.AnimationData)
+            foreach (var fx in data.ImpactFx)
             {
+                if (fx == null)
+                    continue;
                 if (data.DisplayDamage && (data.WillDealDamage || data.Effectiveness == Reaction.Repel && data.Damage > 0))
                 {
                     CameraManager.instance.Shake(shakeIntensity, shakeDuration, shakeDamper);
@@ -184,7 +186,11 @@ public class SpellFxManager : MonoBehaviour
                         data.target.transform.DOPunchScale(new Vector3(-0.1f, -0.133f), 0.5f, 0, 0);
                     }
                 }
-                yield return StartCoroutine(fx.Play(pos));
+                var fxCr = fx.Play(this, data.target, pos);
+                if (fxCr != null)
+                {
+                    yield return fxCr;
+                }
             }
         }
         float resultsWaitTime = PlayResultsPopup(data, pos, casterPos);

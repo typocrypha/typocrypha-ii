@@ -22,6 +22,7 @@ public class ModifierWord : SpellWord
     public override int Power => 0;
 
     public SpellFxData fx;
+    public SpellFxDefinition impactFx;
     public Direction direction;
     [SubSO("Sp. Effect")]
     public ModifierWordEffect specialEffect;
